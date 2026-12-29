@@ -149,6 +149,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
+        flatLevels.forEach((level, index) => {
+            const next = flatLevels[index + 1];
+            if (next && progress[level.id] && progress[level.id].bestMoves != null && !progress[next.id].unlocked) {
+                progress[next.id].unlocked = true;
+                needsSave = true;
+            }
+        });
+
         if (needsSave) saveProgress();
     }
 
@@ -627,7 +635,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <li>- Empujá las cajas a sus metas.</li>
                 <li>- En algunos niveles hay que hacer las dos cosas.</li>
             </ul>
-            <p>Hay 100 niveles, ordenados de menor a mayor dificultad.</p>
+            <p>Hay 200 niveles, ordenados de menor a mayor dificultad.</p>
             <p>Movete con las flechas, deslizando el dedo o con el pad.</p>
             <p>¡Conseguí la ★ en los movimientos óptimos!</p>
         </div>`;

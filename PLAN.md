@@ -5,7 +5,7 @@
 CARGO es un juego jugable en el navegador, sin dependencias:
 
 - Motor de puzzles en tablero 10×10, con empuje de cajas al estilo Sokoban.
-- 100 niveles en cinco grupos: Aprendiz, Deposito, Carga pesada, Turno largo y Contrarreloj.
+- 200 niveles en diez grupos: Aprendiz, Deposito, Carga pesada, Turno largo, Patio, Muelle, Bodega, Contrarreloj, Turno noche y Cierre.
 - Tres objetivos: llevar la carga, colocar cajas, o ambas cosas.
 - Estrellas según el mínimo real de movimientos de cada nivel.
 - Guardado de progreso, deshacer, swipe y pad táctil.
@@ -15,10 +15,10 @@ CARGO es un juego jugable en el navegador, sin dependencias:
 
 ## Hecho en esta revisión
 
-- Se sumaron 70 puzzles nuevos. Cada mínimo se volvió a medir antes de publicarlo.
-- Los 100 niveles quedaron reordenados por dificultad creciente.
+- Se sumaron 100 puzzles nuevos. Cada mínimo se midió antes de publicarlo.
+- Los 200 niveles quedaron reordenados por dificultad creciente.
 - Los relojes de los niveles con tiempo alcanzan para el recorrido mínimo.
-- El juego avisa cuando quedan 5 segundos y cuando se acaba el tiempo.
+- Si un nivel ya estaba completado, el siguiente queda desbloqueado al cargar el juego.
 
 ## Próximos pasos posibles
 

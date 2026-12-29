@@ -6,7 +6,7 @@ Jugalo en el navegador: [https://grupo-kiss.github.io/cargo/](https://grupo-kiss
 
 ## Cómo jugar
 
-Hay 100 niveles en cinco grupos, ordenados de menor a mayor dificultad: Aprendiz, Deposito, Carga pesada, Turno largo y Contrarreloj.
+Hay 200 niveles en diez grupos, ordenados de menor a mayor dificultad: Aprendiz, Deposito, Carga pesada, Turno largo, Patio, Muelle, Bodega, Contrarreloj, Turno noche y Cierre.
 
 Hay tres tipos de nivel:
 
@@ -26,7 +26,7 @@ Controles:
 
 Cada nivel tiene un número de movimientos óptimos. Si lo completás en esa cantidad o menos, ganás una estrella. Ese mínimo se midió de nuevo antes de publicar cada puzzle.
 
-Los niveles del grupo **Contrarreloj**, y algunos de **Turno largo**, tienen un límite de tiempo. Cuando quedan 5 segundos el reloj avisa. Si se acaba, el juego lo indica y reinicia el nivel.
+Los niveles de **Contrarreloj**, **Turno noche** y **Cierre** tienen un límite de tiempo. Cuando quedan 5 segundos el reloj avisa. Si se acaba, el juego lo indica y reinicia el nivel.
 
 El progreso y las mejores marcas se guardan en el navegador.
 
