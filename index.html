@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARGO - Ascensor Infinito</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+    <h1>CARGO</h1>
+    <div id="game-info">
+        <p>Nivel: <span id="level-display">1</span></p>
+        <p>Movimientos: <span id="moves-display">0</span></p>
+        <p>Tiempo: <span id="timer-display">-</span></p>
+    </div>
+    <div id="game-controls">
+        <button id="level-select-btn">Niveles</button>
+                <button id="restart-btn">Reiniciar</button>
+        <button id="undo-btn">Deshacer</button>
+    </div>
+    <div id="game-board"></div>
+    <div id="dev-mode-status"></div>
+    <div id="game-status"></div>
+
+    <div id="modal-overlay">
+        <div id="modal">
+            <h2 id="modal-title"></h2>
+            <div id="modal-content"></div>
+            <button id="modal-btn"></button>
+        </div>
+    </div>
+
+    <script src="levels.js"></script>
+    <script src="script.js"></script>
+
+    <div id="rotate-device-overlay">
+        <p>Por favor, gira tu dispositivo a modo vertical para jugar.</p>
+    </div>
+    </div> <!-- Cierre de #game-container -->
+</body>
+</html>
