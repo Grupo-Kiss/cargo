@@ -194,7 +194,24 @@ h1 {
 #game-controls {
     margin-bottom: 15px;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 10px;
+}
+
+#timer-display.warning {
+    color: #ff6b6b;
+    font-weight: bold;
+    animation: timer-pulse 0.6s ease-in-out infinite;
+}
+
+@keyframes timer-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+.tile-content {
+    transition: transform 120ms ease-out;
 }
 
 #game-controls button {
@@ -227,6 +244,8 @@ h1 {
 
 .level-group-tabs {
     display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
     margin-bottom: 15px;
 }
 
@@ -234,11 +253,10 @@ h1 {
     background-color: #333;
     color: var(--soft-white);
     border: 1px solid var(--soft-white);
-    padding: 8px 15px;
+    padding: 8px 10px;
     border-radius: 5px 5px 0 0;
     cursor: pointer;
-    font-size: 0.9em;
-    margin-right: 5px;
+    font-size: 0.8em;
 }
 
 .level-group-tab.active {
@@ -325,6 +343,8 @@ h1 {
     text-align: center;
     width: 90%;
     max-width: 400px;
+    max-height: 85vh;
+    overflow: auto;
     border: 1px solid var(--soft-white);
 }
 

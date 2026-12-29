@@ -1,6 +1,4 @@
-
 document.addEventListener('DOMContentLoaded', () => {
-    // DOM Elements
     const gameBoard = document.getElementById('game-board');
     const levelDisplay = document.getElementById('level-display');
     const movesDisplay = document.getElementById('moves-display');
@@ -13,16 +11,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const restartBtn = document.getElementById('restart-btn');
     const undoBtn = document.getElementById('undo-btn');
     const levelSelectBtn = document.getElementById('level-select-btn');
+    const soundBtn = document.getElementById('sound-btn');
     const devModeStatus = document.getElementById('dev-mode-status');
     const rotateDeviceOverlay = document.getElementById('rotate-device-overlay');
     const touchPad = document.getElementById('touch-pad');
 
-    // Game Constants
     const TILES = { FLOOR: 0, WALL: 1, PLAYER: 2, BOX: 3, GOAL: 4, OBJECTIVE: 5, IMMOVABLE_BOX: 6, BOX_GOAL: 7, BOX_ON_GOAL: 8 };
     const TILE_CYCLE = [0, 1, 3, 6, 7, 4, 5];
     const PROGRESS_KEY = 'cargo_progress_v2';
+    const MUTE_KEY = 'cargo_muted';
 
-    // Game State
     let flatLevels = [];
     let currentLevelIndex = 0;
     let playerPos = { x: 0, y: 0 };
@@ -36,8 +34,11 @@ document.addEventListener('DOMContentLoaded', () => {
     let keySequence = '';
     let moveHistory = [];
     let levelTimer = null;
+    let timeLeft = null;
+    let muted = localStorage.getItem(MUTE_KEY) === '1';
+    let audioCtx = null;
+    let lastMoveAnim = null;
 
-    // --- Initial Setup ---
     function flattenLevelData() {
         let globalIndex = 0;
         LEVEL_GROUPS.forEach(group => {
@@ -61,7 +62,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return true;
     }
 
-    // --- Device & Orientation Handling ---
     const isMobile = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
     function checkOrientation() {
         if (isMobile && window.innerWidth > window.innerHeight) {
@@ -80,18 +80,58 @@ document.addEventListener('DOMContentLoaded', () => {
         gameBoard.style.gridTemplateRows = `repeat(10, ${tileSize}px)`;
     }
 
-    // --- Main Game Logic ---
+    function ensureAudio() {
+        if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function beep(freq, duration, type = 'square', gainValue = 0.04) {
+        if (muted) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.value = gainValue;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+        gain.gain.setValueAtTime(gainValue, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.start(now);
+        osc.stop(now + duration);
+    }
+
+    function playSound(kind) {
+        if (kind === 'move') beep(420, 0.05, 'square', 0.03);
+        else if (kind === 'push') beep(240, 0.08, 'square', 0.045);
+        else if (kind === 'pickup') beep(660, 0.1, 'triangle', 0.05);
+        else if (kind === 'win') {
+            beep(523, 0.12, 'triangle', 0.05);
+            setTimeout(() => beep(784, 0.16, 'triangle', 0.05), 120);
+        } else if (kind === 'warn') beep(880, 0.07, 'square', 0.035);
+        else if (kind === 'timeout') {
+            beep(320, 0.12, 'sawtooth', 0.04);
+            setTimeout(() => beep(180, 0.2, 'sawtooth', 0.04), 120);
+        }
+    }
+
+    function updateSoundButton() {
+        soundBtn.textContent = muted ? 'Sonido: no' : 'Sonido: sí';
+        soundBtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+    }
+
     function loadProgress() {
         try {
             const savedProgress = localStorage.getItem(PROGRESS_KEY);
-            if (savedProgress) {
-                progress = JSON.parse(savedProgress);
-            } else {
-                progress = {};
-            }
+            progress = savedProgress ? JSON.parse(savedProgress) : {};
         } catch (error) {
             console.error("Error al cargar el progreso guardado:", error);
-            progress = {}; // Empezar con progreso vacío si hay un error
+            progress = {};
         }
 
         let needsSave = false;
@@ -125,14 +165,46 @@ document.addEventListener('DOMContentLoaded', () => {
         return { x: 1, y: 1 };
     }
 
-    function render() {
-        resizeBoard();
+    function ensureBoard() {
+        if (gameBoard.childElementCount === 100) return;
         gameBoard.innerHTML = '';
         for (let y = 0; y < 10; y++) {
             for (let x = 0; x < 10; x++) {
                 const tile = document.createElement('div');
                 tile.classList.add('tile');
-                tile.dataset.x = x; tile.dataset.y = y;
+                tile.dataset.x = x;
+                tile.dataset.y = y;
+                gameBoard.appendChild(tile);
+            }
+        }
+    }
+
+    function tileAt(x, y) {
+        return gameBoard.children[y * 10 + x];
+    }
+
+    function animatePiece(content, from, to) {
+        if (!content || !from || !to) return;
+        const tile = content.parentElement;
+        const size = tile ? tile.offsetWidth : 0;
+        if (!size) return;
+        content.style.transition = 'none';
+        content.style.transform = `translate(${(from.x - to.x) * size}px, ${(from.y - to.y) * size}px)`;
+        requestAnimationFrame(() => {
+            content.style.transition = 'transform 120ms ease-out';
+            content.style.transform = 'translate(0, 0)';
+        });
+    }
+
+    function render() {
+        resizeBoard();
+        ensureBoard();
+        for (let y = 0; y < 10; y++) {
+            for (let x = 0; x < 10; x++) {
+                const tile = tileAt(x, y);
+                tile.className = 'tile';
+                tile.dataset.x = x;
+                tile.dataset.y = y;
                 const tileType = currentLevelData[y][x];
                 const originalTileType = originalLevelLayout[y][x];
 
@@ -141,6 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 else if (tileType === TILES.WALL) tile.classList.add('wall');
                 else tile.classList.add('floor');
 
+                tile.innerHTML = '';
                 let contentDiv = null;
                 if (tileType === TILES.PLAYER) contentDiv = document.createElement('div');
                 else if (tileType === TILES.BOX) contentDiv = document.createElement('div');
@@ -149,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 else if (tileType === TILES.BOX_ON_GOAL) contentDiv = document.createElement('div');
 
                 if (contentDiv) {
-                    contentDiv.classList.add('tile-content'); // Changed from .tile to avoid style conflicts
+                    contentDiv.classList.add('tile-content');
                     if (tileType === TILES.PLAYER) { contentDiv.classList.add('player'); if (hasObjective) contentDiv.style.boxShadow = '0 0 10px 5px var(--cyan)'; }
                     else if (tileType === TILES.BOX) contentDiv.classList.add('box');
                     else if (tileType === TILES.OBJECTIVE) contentDiv.classList.add('objective');
@@ -157,17 +230,45 @@ document.addEventListener('DOMContentLoaded', () => {
                     else if (tileType === TILES.BOX_ON_GOAL) contentDiv.classList.add('box-on-goal');
                     tile.appendChild(contentDiv);
                 }
-                gameBoard.appendChild(tile);
             }
+        }
+        if (lastMoveAnim) {
+            const playerTile = tileAt(lastMoveAnim.playerTo.x, lastMoveAnim.playerTo.y);
+            animatePiece(playerTile && playerTile.querySelector('.tile-content'), lastMoveAnim.playerFrom, lastMoveAnim.playerTo);
+            if (lastMoveAnim.boxFrom && lastMoveAnim.boxTo) {
+                const boxTile = tileAt(lastMoveAnim.boxTo.x, lastMoveAnim.boxTo.y);
+                animatePiece(boxTile && boxTile.querySelector('.tile-content'), lastMoveAnim.boxFrom, lastMoveAnim.boxTo);
+            }
+            lastMoveAnim = null;
         }
         levelDisplay.textContent = currentLevelIndex + 1;
         movesDisplay.textContent = moves;
     }
 
+    function updateTimerDisplay() {
+        if (timeLeft == null) {
+            timerDisplay.textContent = '-';
+            timerDisplay.classList.remove('warning');
+            return;
+        }
+        timerDisplay.textContent = timeLeft;
+        timerDisplay.classList.toggle('warning', timeLeft <= 5);
+    }
+
+    function handleTimeUp() {
+        clearInterval(levelTimer);
+        levelTimer = null;
+        timeLeft = 0;
+        updateTimerDisplay();
+        isGameActive = false;
+        playSound('timeout');
+        gameStatus.textContent = 'Se acabó el tiempo.';
+        showModal('Se acabó el tiempo', 'El nivel se reinicia para que lo intentes de nuevo.', 'Reintentar');
+    }
+
     function move(dx, dy) {
         if (!isGameActive) return;
 
-        // Guardar estado actual para el Deshacer
         moveHistory.push({
             data: JSON.parse(JSON.stringify(currentLevelData)),
             pos: { ...playerPos },
@@ -192,6 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (targetTile === TILES.WALL || targetTile === TILES.IMMOVABLE_BOX) return;
 
         const isPushingBox = targetTile === TILES.BOX || targetTile === TILES.BOX_ON_GOAL;
+        const hadObjective = hasObjective;
 
         if (isPushingBox) {
             const boxPos = newPos;
@@ -205,6 +307,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 currentLevelData[newBoxPos.y][newBoxPos.x] = (afterBoxTile === TILES.BOX_GOAL) ? TILES.BOX_ON_GOAL : TILES.BOX;
                 playerPos = newPos;
                 moves++;
+                lastMoveAnim = { playerFrom: oldPos, playerTo: newPos, boxFrom: boxPos, boxTo: newBoxPos };
+                playSound('push');
             } else { return; }
         } else {
             if (targetTile === TILES.OBJECTIVE && !hasObjective) {
@@ -215,6 +319,8 @@ document.addEventListener('DOMContentLoaded', () => {
             currentLevelData[newPos.y][newPos.x] = TILES.PLAYER;
             playerPos = newPos;
             moves++;
+            lastMoveAnim = { playerFrom: oldPos, playerTo: newPos };
+            playSound(hasObjective && !hadObjective ? 'pickup' : 'move');
         }
 
         checkWinCondition();
@@ -256,6 +362,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function triggerWinSequence() {
         isGameActive = false;
         clearInterval(levelTimer);
+        levelTimer = null;
+        playSound('win');
         const level = flatLevels[currentLevelIndex];
         const levelProgress = progress[level.id];
         if (levelProgress && (levelProgress.bestMoves === null || moves < levelProgress.bestMoves)) levelProgress.bestMoves = moves;
@@ -298,26 +406,31 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!level) return;
 
         clearInterval(levelTimer);
-        timerDisplay.textContent = '-';
+        levelTimer = null;
+        timeLeft = null;
+        updateTimerDisplay();
 
         currentLevelIndex = globalLevelIndex;
         currentLevelData = JSON.parse(JSON.stringify(level.layout));
         originalLevelLayout = cleanLayout(level.layout);
         playerPos = findInitialPlayerPos();
         moves = 0; hasObjective = false; isGameActive = true;
-        moveHistory = []; // Limpiar historial al cargar nivel
+        moveHistory = [];
+        lastMoveAnim = null;
         gameStatus.textContent = '¡Resuelve el puzzle!';
 
         if (level.timeLimit) {
-            let timeLeft = level.timeLimit;
-            timerDisplay.textContent = timeLeft;
+            timeLeft = level.timeLimit;
+            updateTimerDisplay();
             levelTimer = setInterval(() => {
+                if (!isGameActive || timeLeft == null) return;
                 timeLeft--;
-                timerDisplay.textContent = timeLeft;
-                if (timeLeft <= 0) {
-                    clearInterval(levelTimer);
-                    loadLevel(currentLevelIndex);
+                updateTimerDisplay();
+                if (timeLeft <= 5 && timeLeft > 0) {
+                    playSound('warn');
+                    gameStatus.textContent = timeLeft === 1 ? 'Queda 1 segundo.' : `Quedan ${timeLeft} segundos.`;
                 }
+                if (timeLeft <= 0) handleTimeUp();
             }, 1000);
         }
 
@@ -332,11 +445,11 @@ document.addEventListener('DOMContentLoaded', () => {
         playerPos = lastState.pos;
         hasObjective = lastState.objective;
         moves = lastState.moveCount;
-        isGameActive = true; // Asegurarse de que el juego esté activo
+        isGameActive = true;
+        lastMoveAnim = null;
         render();
     }
 
-    // --- Modals, UI, Dev Mode & Event Listeners ---
     function showModal(title, contentHTML, buttonText) {
         modalTitle.textContent = title;
         modalContent.innerHTML = contentHTML;
@@ -380,7 +493,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         showModal('Seleccionar Nivel', modalHTML, 'Cerrar');
 
-        // Add event listeners for the new tabs
         document.querySelectorAll('.level-group-tab').forEach(tab => {
             tab.addEventListener('click', (e) => {
                 const groupIndex = e.target.dataset.groupIndex;
@@ -402,6 +514,7 @@ document.addEventListener('DOMContentLoaded', () => {
         modalOverlay.style.display = 'none';
         if (modalBtn.textContent === 'Siguiente Nivel') loadLevel(currentLevelIndex + 1);
         else if (modalBtn.textContent === 'Ver Niveles') showLevelSelect();
+        else if (modalBtn.textContent === 'Reintentar') loadLevel(currentLevelIndex);
         else if (modalBtn.textContent === 'Cerrar') isGameActive = true;
         else isGameActive = true;
     });
@@ -433,12 +546,18 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    restartBtn.addEventListener('click', () => { 
-        moveHistory = []; // Limpiar historial
-        loadLevel(currentLevelIndex); 
+    restartBtn.addEventListener('click', () => {
+        moveHistory = [];
+        loadLevel(currentLevelIndex);
     });
     undoBtn.addEventListener('click', undoMove);
     levelSelectBtn.addEventListener('click', showLevelSelect);
+    soundBtn.addEventListener('click', () => {
+        muted = !muted;
+        localStorage.setItem(MUTE_KEY, muted ? '1' : '0');
+        updateSoundButton();
+        if (!muted) playSound('move');
+    });
 
     document.addEventListener('keydown', (e) => {
         if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
@@ -446,7 +565,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (keySequence.endsWith('editor')) toggleDevMode();
         }
 
-        // Atajo para Deshacer
         if (e.ctrlKey && e.key.toLowerCase() === 'z') {
             e.preventDefault();
             undoMove();
@@ -488,13 +606,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
 
     window.addEventListener('resize', () => { resizeBoard(); checkOrientation(); });
+    window.addEventListener('pointerdown', ensureAudio, { once: true });
+    window.addEventListener('keydown', ensureAudio, { once: true });
 
-    // --- Initial Game Load ---
     flattenLevelData();
     loadProgress();
+    updateSoundButton();
     const instructionsHTML = `
         <div class="instructions-container">
-            
             <ul class="legend">
                 <li><div class="legend-tile player"></div> Tu montacargas</li>
                 <li><div class="legend-tile objective"></div> Objetivo</li>
@@ -508,6 +627,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <li>- Empujá las cajas a sus metas.</li>
                 <li>- En algunos niveles hay que hacer las dos cosas.</li>
             </ul>
+            <p>Hay 100 niveles, ordenados de menor a mayor dificultad.</p>
             <p>Movete con las flechas, deslizando el dedo o con el pad.</p>
             <p>¡Conseguí la ★ en los movimientos óptimos!</p>
         </div>`;

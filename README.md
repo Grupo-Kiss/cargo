@@ -2,7 +2,11 @@
 
 Juego de puzzles 2D. En cada nivel hay que resolver un encargo en un tablero de 10×10: llevar una carga, acomodar cajas, o ambas cosas.
 
+Jugalo en el navegador: [https://grupo-kiss.github.io/cargo/](https://grupo-kiss.github.io/cargo/)
+
 ## Cómo jugar
+
+Hay 100 niveles en cinco grupos, ordenados de menor a mayor dificultad: Aprendiz, Deposito, Carga pesada, Turno largo y Contrarreloj.
 
 Hay tres tipos de nivel:
 
@@ -18,10 +22,11 @@ Controles:
 - En el teléfono, deslizá el dedo sobre el tablero o usá el pad de dirección.
 - **Deshacer** o `Ctrl+Z` / `Cmd+Z` revierte el último movimiento.
 - **Reiniciar** vuelve a empezar el nivel.
+- **Sonido** activa o silencia los efectos.
 
-Cada nivel tiene un número de movimientos óptimos. Si lo completás en esa cantidad o menos, ganás una estrella.
+Cada nivel tiene un número de movimientos óptimos. Si lo completás en esa cantidad o menos, ganás una estrella. Ese mínimo se midió de nuevo antes de publicar cada puzzle.
 
-Algunos niveles del grupo **El tiempo corre...** tienen un límite de tiempo. Si se acaba, el nivel se reinicia.
+Los niveles del grupo **Contrarreloj**, y algunos de **Turno largo**, tienen un límite de tiempo. Cuando quedan 5 segundos el reloj avisa. Si se acaba, el juego lo indica y reinicia el nivel.
 
 El progreso y las mejores marcas se guardan en el navegador.
 
@@ -36,3 +41,4 @@ Escribí `editor` en el teclado para activarlo.
 - Movimiento libre a través de paredes y cajas.
 - Clic en una casilla para teletransportarte.
 - `Shift` + clic cambia el tipo de casilla.
+- Después de armar un puzzle, medí el mínimo de movimientos antes de publicarlo.
