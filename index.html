@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CARGO - Ascensor Infinito</title>
+    <title>CARGO</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,6 +20,14 @@
         <button id="undo-btn">Deshacer</button>
     </div>
     <div id="game-board"></div>
+    <div id="touch-pad" hidden>
+        <button type="button" class="touch-btn" data-dx="0" data-dy="-1" aria-label="Arriba">▲</button>
+        <div class="touch-pad-row">
+            <button type="button" class="touch-btn" data-dx="-1" data-dy="0" aria-label="Izquierda">◀</button>
+            <button type="button" class="touch-btn" data-dx="0" data-dy="1" aria-label="Abajo">▼</button>
+            <button type="button" class="touch-btn" data-dx="1" data-dy="0" aria-label="Derecha">▶</button>
+        </div>
+    </div>
     <div id="dev-mode-status"></div>
     <div id="game-status"></div>
 

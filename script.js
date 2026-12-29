@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const levelSelectBtn = document.getElementById('level-select-btn');
     const devModeStatus = document.getElementById('dev-mode-status');
     const rotateDeviceOverlay = document.getElementById('rotate-device-overlay');
+    const touchPad = document.getElementById('touch-pad');
 
     // Game Constants
     const TILES = { FLOOR: 0, WALL: 1, PLAYER: 2, BOX: 3, GOAL: 4, OBJECTIVE: 5, IMMOVABLE_BOX: 6, BOX_GOAL: 7, BOX_ON_GOAL: 8 };
@@ -125,13 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function render() {
-        console.log("--- RENDER START ---");
-        let playerCount = 0;
-        currentLevelData.forEach(row => row.forEach(tile => {
-            if (tile === TILES.PLAYER) playerCount++;
-        }));
-        console.log(`Player count in data before render: ${playerCount}`);
-
         resizeBoard();
         gameBoard.innerHTML = '';
         for (let y = 0; y < 10; y++) {
@@ -168,7 +162,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         levelDisplay.textContent = currentLevelIndex + 1;
         movesDisplay.textContent = moves;
-        console.log("--- RENDER END ---");
     }
 
     function move(dx, dy) {
@@ -181,8 +174,6 @@ document.addEventListener('DOMContentLoaded', () => {
             objective: hasObjective,
             moveCount: moves
         });
-
-        console.log(`--- MOVE START: Moving (${dx}, ${dy}) from (${playerPos.x}, ${playerPos.y}) ---`);
 
         const oldPos = { x: playerPos.x, y: playerPos.y };
         const newPos = { x: playerPos.x + dx, y: playerPos.y + dy };
@@ -226,9 +217,6 @@ document.addEventListener('DOMContentLoaded', () => {
             moves++;
         }
 
-        console.log("Data after move logic:");
-        console.log(JSON.stringify(currentLevelData.map(row => row.join(','))));
-
         checkWinCondition();
         render();
     }
@@ -241,9 +229,14 @@ document.addEventListener('DOMContentLoaded', () => {
         else if (level.type === 'LLEVAR_OBJETIVO') {
             const goal = findTileInLayout(TILES.GOAL);
             if (hasObjective && goal && playerPos.x === goal.x && playerPos.y === goal.y) triggerWinSequence();
-        } else if (level.type === 'AMBOS' && allBoxesPlaced) {
-            gameStatus.textContent = '¡Cajas colocadas! Ahora, a la meta final.';
+        } else if (level.type === 'AMBOS') {
             const goal = findTileInLayout(TILES.GOAL);
+            if (!allBoxesPlaced) return;
+            if (!hasObjective) {
+                gameStatus.textContent = '¡Cajas colocadas! Recogé el objetivo.';
+                return;
+            }
+            gameStatus.textContent = '¡Cajas y objetivo listos! Llevalo a la meta.';
             if (goal && playerPos.x === goal.x && playerPos.y === goal.y) triggerWinSequence();
         }
     }
@@ -462,12 +455,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!isGameActive) return;
         switch (e.key) {
-            case 'ArrowUp': move(0, -1); break;
-            case 'ArrowDown': move(0, 1); break;
-            case 'ArrowLeft': move(-1, 0); break;
-            case 'ArrowRight': move(1, 0); break;
+            case 'ArrowUp': e.preventDefault(); move(0, -1); break;
+            case 'ArrowDown': e.preventDefault(); move(0, 1); break;
+            case 'ArrowLeft': e.preventDefault(); move(-1, 0); break;
+            case 'ArrowRight': e.preventDefault(); move(1, 0); break;
         }
     });
+
+    if (isMobile) touchPad.classList.add('is-visible');
+    touchPad.hidden = !isMobile;
+
+    touchPad.addEventListener('click', (e) => {
+        const btn = e.target.closest('.touch-btn');
+        if (!btn) return;
+        move(parseInt(btn.dataset.dx, 10), parseInt(btn.dataset.dy, 10));
+    });
+
+    let swipeStart = null;
+    gameBoard.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        swipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }, { passive: true });
+    gameBoard.addEventListener('touchend', (e) => {
+        if (!swipeStart) return;
+        const touch = e.changedTouches[0];
+        const dx = touch.clientX - swipeStart.x;
+        const dy = touch.clientY - swipeStart.y;
+        swipeStart = null;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+        if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 1 : -1, 0);
+        else move(0, dy > 0 ? 1 : -1);
+    }, { passive: true });
 
     window.addEventListener('resize', () => { resizeBoard(); checkOrientation(); });
 
@@ -488,8 +506,9 @@ document.addEventListener('DOMContentLoaded', () => {
             <ul>
                 <li>- Buscá el objetivo y llevalo a la meta.</li>
                 <li>- Empujá las cajas a sus metas.</li>
-
+                <li>- En algunos niveles hay que hacer las dos cosas.</li>
             </ul>
+            <p>Movete con las flechas, deslizando el dedo o con el pad.</p>
             <p>¡Conseguí la ★ en los movimientos óptimos!</p>
         </div>`;
     showModal('CARGO!', instructionsHTML, 'JUGAR');

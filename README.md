@@ -1,25 +1,38 @@
-# CARGO - Un Juego de Puzzles Minimalista
+# CARGO
 
-Un juego de puzzles 2D donde el objetivo es despejar el camino y entregar una carga usando un montacargas conceptual.
+Juego de puzzles 2D. En cada nivel hay que resolver un encargo en un tablero de 10×10: llevar una carga, acomodar cajas, o ambas cosas.
 
-## Cómo Jugar
+## Cómo jugar
 
-- **Objetivo:** En cada nivel, debes recoger el microobjetivo (círculo celeste) y llevarlo a la zona de entrega (rayada).
-- **Movimiento:** Usa las **flechas del teclado** para mover tu punto blanco.
-- **Cajas:** Puedes empujar las cajas de contorno amarillo. Las de contorno naranja son inamovibles.
-- **Estrellas:** Cada nivel tiene un número de movimientos óptimos. Si lo completas en esa cantidad de movimientos o menos, ¡ganarás una estrella!
+Hay tres tipos de nivel:
 
-## Cómo Ejecutar el Juego
+- **Llevar objetivo:** recogé el círculo celeste y llevalo a la meta rayada.
+- **Colocar cajas:** empujá las cajas de contorno amarillo hasta las metas marcadas con X.
+- **Ambos:** colocá todas las cajas, recogé el objetivo y llevalo a la meta.
 
-Simplemente abre el archivo `index.html` en cualquier navegador web moderno (Chrome, Firefox, Edge, Safari).
+El punto blanco es el montacargas. Las cajas de contorno naranja no se pueden mover.
 
-## Modo Editor (Oculto)
+Controles:
 
-Para facilitar la creación y prueba de niveles, el juego incluye un modo editor oculto.
+- En escritorio, usá las **flechas del teclado**.
+- En el teléfono, deslizá el dedo sobre el tablero o usá el pad de dirección.
+- **Deshacer** o `Ctrl+Z` / `Cmd+Z` revierte el último movimiento.
+- **Reiniciar** vuelve a empezar el nivel.
 
-**Para activarlo:** Escribe la palabra `editor` en tu teclado en cualquier momento.
+Cada nivel tiene un número de movimientos óptimos. Si lo completás en esa cantidad o menos, ganás una estrella.
 
-Funciones del Modo Editor:
-- **Movimiento Libre:** Muévete a través de paredes y cajas.
-- **Teletransporte:** Haz clic en cualquier casilla para moverte instantáneamente a ella.
-- **Cambiar Casilla:** Mantén presionada la tecla **Shift** y haz clic en una casilla para cambiar su tipo (suelo, pared, caja, etc.).
+Algunos niveles del grupo **El tiempo corre...** tienen un límite de tiempo. Si se acaba, el nivel se reinicia.
+
+El progreso y las mejores marcas se guardan en el navegador.
+
+## Cómo ejecutarlo
+
+Abrí `index.html` en un navegador moderno, o serví la carpeta con cualquier servidor estático.
+
+## Modo editor
+
+Escribí `editor` en el teclado para activarlo.
+
+- Movimiento libre a través de paredes y cajas.
+- Clic en una casilla para teletransportarte.
+- `Shift` + clic cambia el tipo de casilla.

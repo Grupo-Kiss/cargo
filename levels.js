@@ -37,7 +37,7 @@ EXPLICACIÓN DE LAS PROPIEDADES:
 2.  `type`: Define el objetivo del nivel. Valores posibles:
     - `'LLEVAR_OBJETIVO'`: Recoger el objetivo (5) y llevarlo a la meta (4).
     - `'COLOCAR_CAJAS'`: Empujar todas las cajas (3) a las metas de cajas (7).
-    - `'AMBOS'`: Colocar todas las cajas Y LUEGO llevar al jugador a la meta (4).
+    - `'AMBOS'`: Colocar todas las cajas, recoger el objetivo (5) y llevarlo a la meta (4).
 
 3.  `optimalMoves`: El número de movimientos ideal para conseguir la estrella (★).
 
@@ -60,7 +60,7 @@ const LEVEL_GROUPS = [
             { 
                 id: 'CGO01',
                 type: 'LLEVAR_OBJETIVO',
-                optimalMoves: 18,
+                optimalMoves: 14,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 0, 0, 1, 0, 0, 0, 0, 0, 1],
@@ -78,7 +78,7 @@ const LEVEL_GROUPS = [
             { 
                 id: 'CGO02',
                 type: 'LLEVAR_OBJETIVO',
-                optimalMoves: 12,
+                optimalMoves: 19,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 4, 0, 0, 1, 0, 0, 0, 5, 1],
@@ -96,7 +96,7 @@ const LEVEL_GROUPS = [
             { 
                 id: 'CGO03',
                 type: 'COLOCAR_CAJAS',
-                optimalMoves: 10,
+                optimalMoves: 3,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -114,7 +114,7 @@ const LEVEL_GROUPS = [
             { 
                 id: 'CGO04',
                 type: 'COLOCAR_CAJAS',
-                optimalMoves: 26,
+                optimalMoves: 15,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 0, 0, 0, 0, 0, 0, 0, 7, 1],
@@ -132,7 +132,7 @@ const LEVEL_GROUPS = [
             { 
                 id: 'CGO05',
                 type: 'AMBOS',
-                optimalMoves: 30,
+                optimalMoves: 26,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -150,7 +150,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO06',
                 type: 'LLEVAR_OBJETIVO',
-                optimalMoves: 14,
+                optimalMoves: 11,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 0, 2, 0, 0, 4, 0, 0, 0, 1],
@@ -168,7 +168,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO07',
                 type: 'LLEVAR_OBJETIVO',
-                optimalMoves: 22,
+                optimalMoves: 12,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 0, 0, 0, 0, 0, 1, 4, 0, 1],
@@ -186,7 +186,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO08',
                 type: 'COLOCAR_CAJAS',
-                optimalMoves: 35,
+                optimalMoves: 40,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 0, 0, 0, 0, 0, 0, 0, 7, 1],
@@ -204,7 +204,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO09',
                 type: 'AMBOS',
-                optimalMoves: 40,
+                optimalMoves: 18,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 5, 0, 0, 0, 0, 0, 4, 0, 1],
@@ -222,7 +222,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO10',
                 type: 'COLOCAR_CAJAS',
-                optimalMoves: 50,
+                optimalMoves: 29,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 7, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -245,7 +245,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO11',
                 type: 'LLEVAR_OBJETIVO',
-                optimalMoves: 9,
+                optimalMoves: 12,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 5, 0, 0, 0, 0, 0, 0, 4, 1],
@@ -263,7 +263,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO12',
                 type: 'COLOCAR_CAJAS',
-                optimalMoves: 12,
+                optimalMoves: 6,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 0, 0, 0, 7, 0, 0, 0, 0, 1],
@@ -281,7 +281,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO13',
                 type: 'AMBOS',
-                optimalMoves: 25,
+                optimalMoves: 8,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -317,7 +317,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO15',
                 type: 'COLOCAR_CAJAS',
-                optimalMoves: 20,
+                optimalMoves: 7,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -335,7 +335,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO16',
                 type: 'COLOCAR_CAJAS',
-                optimalMoves: 20,
+                optimalMoves: 9,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -353,7 +353,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO17',
                 type: 'LLEVAR_OBJETIVO',
-                optimalMoves: 15,
+                optimalMoves: 22,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 2, 0, 3, 0, 0, 0, 0, 0, 1],
@@ -371,7 +371,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO18',
                 type: 'AMBOS',
-                optimalMoves: 30,
+                optimalMoves: 8,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
@@ -389,7 +389,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO19',
                 type: 'COLOCAR_CAJAS',
-                optimalMoves: 25,
+                optimalMoves: 16,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 0, 7, 0, 7, 0, 7, 0, 0, 1],
@@ -407,7 +407,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO20',
                 type: 'LLEVAR_OBJETIVO',
-                optimalMoves: 18,
+                optimalMoves: 21,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 2, 0, 1, 0, 0, 1, 0, 0, 1],
@@ -430,7 +430,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO21',
                 type: 'LLEVAR_OBJETIVO',
-                optimalMoves: 5,
+                optimalMoves: 9,
                 timeLimit: 10,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -449,7 +449,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO22',
                 type: 'COLOCAR_CAJAS',
-                optimalMoves: 6,
+                optimalMoves: 2,
                 timeLimit: 10,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -468,7 +468,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO23',
                 type: 'AMBOS',
-                optimalMoves: 12,
+                optimalMoves: 7,
                 timeLimit: 10,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -487,8 +487,8 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO24',
                 type: 'LLEVAR_OBJETIVO',
-                optimalMoves: 8,
-                timeLimit: 10,
+                optimalMoves: 25,
+                timeLimit: 40,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
                     [1, 2, 1, 0, 0, 0, 1, 5, 1, 1],
@@ -506,7 +506,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO25',
                 type: 'COLOCAR_CAJAS',
-                optimalMoves: 10,
+                optimalMoves: 3,
                 timeLimit: 10,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -525,7 +525,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO26',
                 type: 'LLEVAR_OBJETIVO',
-                optimalMoves: 7,
+                optimalMoves: 9,
                 timeLimit: 10,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -544,7 +544,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO27',
                 type: 'COLOCAR_CAJAS',
-                optimalMoves: 12,
+                optimalMoves: 9,
                 timeLimit: 10,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -582,7 +582,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO29',
                 type: 'COLOCAR_CAJAS',
-                optimalMoves: 25,
+                optimalMoves: 16,
                 timeLimit: 20,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -601,7 +601,7 @@ const LEVEL_GROUPS = [
             {
                 id: 'CGO30',
                 type: 'AMBOS',
-                optimalMoves: 20,
+                optimalMoves: 11,
                 timeLimit: 10,
                 layout: [
                     [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
