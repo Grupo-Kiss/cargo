@@ -2,50 +2,54 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#141414">
     <title>CARGO</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="game-container">
-    <h1>CARGO</h1>
-    <div id="game-info">
-        <p>Nivel: <span id="level-display">1</span></p>
-        <p>Movimientos: <span id="moves-display">0</span></p>
-        <p>Tiempo: <span id="timer-display">-</span></p>
-    </div>
-    <div id="game-controls">
-        <button id="level-select-btn">Niveles</button>
-                <button id="restart-btn">Reiniciar</button>
-        <button id="undo-btn">Deshacer</button>
-        <button id="sound-btn" type="button">Sonido: sí</button>
-    </div>
-    <div id="game-board"></div>
-    <div id="touch-pad" hidden>
-        <button type="button" class="touch-btn" data-dx="0" data-dy="-1" aria-label="Arriba">▲</button>
-        <div class="touch-pad-row">
-            <button type="button" class="touch-btn" data-dx="-1" data-dy="0" aria-label="Izquierda">◀</button>
-            <button type="button" class="touch-btn" data-dx="0" data-dy="1" aria-label="Abajo">▼</button>
-            <button type="button" class="touch-btn" data-dx="1" data-dy="0" aria-label="Derecha">▶</button>
+        <header id="game-header">
+            <h1>CARGO</h1>
+            <div id="game-info">
+                <p>Nivel <span id="level-display">1</span></p>
+                <p>Mov. <span id="moves-display">0</span>/<span id="optimal-display">-</span></p>
+                <p>Tiempo <span id="timer-display">-</span></p>
+            </div>
+        </header>
+        <div id="game-controls">
+            <button id="level-select-btn" type="button">Niveles</button>
+            <button id="restart-btn" type="button">Reiniciar</button>
+            <button id="undo-btn" type="button">Deshacer</button>
+            <button id="sound-btn" type="button" aria-pressed="false">Silenciar</button>
         </div>
+        <div id="game-status"></div>
+        <div id="game-board"></div>
+        <div id="touch-pad" hidden>
+            <button type="button" class="touch-btn" data-dx="0" data-dy="-1" aria-label="Arriba">▲</button>
+            <div class="touch-pad-row">
+                <button type="button" class="touch-btn" data-dx="-1" data-dy="0" aria-label="Izquierda">◀</button>
+                <button type="button" class="touch-btn" data-dx="0" data-dy="1" aria-label="Abajo">▼</button>
+                <button type="button" class="touch-btn" data-dx="1" data-dy="0" aria-label="Derecha">▶</button>
+            </div>
+        </div>
+        <div id="dev-mode-status">Editor</div>
     </div>
-    <div id="dev-mode-status"></div>
-    <div id="game-status"></div>
 
     <div id="modal-overlay">
         <div id="modal">
             <h2 id="modal-title"></h2>
             <div id="modal-content"></div>
-            <button id="modal-btn"></button>
+            <button id="modal-btn" type="button"></button>
         </div>
     </div>
 
+    <div id="rotate-device-overlay">
+        <p>Girá el teléfono a vertical para jugar.</p>
+    </div>
+
+    <script src="engine.js"></script>
     <script src="levels.js"></script>
     <script src="script.js"></script>
-
-    <div id="rotate-device-overlay">
-        <p>Por favor, gira tu dispositivo a modo vertical para jugar.</p>
-    </div>
-    </div> <!-- Cierre de #game-container -->
 </body>
 </html>

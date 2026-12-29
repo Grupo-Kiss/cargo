@@ -4,23 +4,23 @@
 
 CARGO es un juego jugable en el navegador, sin dependencias:
 
-- Motor de puzzles en tablero 10×10, con empuje de cajas al estilo Sokoban.
-- 200 niveles en diez grupos: Aprendiz, Deposito, Carga pesada, Turno largo, Patio, Muelle, Bodega, Contrarreloj, Turno noche y Cierre.
+- Motor de puzzles en tablero 10×10.
+- 250 niveles. Los grupos Flechas, Hielo y Cintas usan cajas de un sentido, hielo, cintas y puertas.
 - Tres objetivos: llevar la carga, colocar cajas, o ambas cosas.
 - Estrellas según el mínimo real de movimientos de cada nivel.
-- Guardado de progreso, deshacer, swipe y pad táctil.
-- Sonido mínimo, animación de movimiento y aviso cuando se acaba el tiempo.
-- Modo editor oculto para diseñar y probar niveles.
+- Interfaz pensada primero para el teléfono, con pad, swipe y botón para silenciar.
+- Historial de cambios en `CHANGELOG.md`, del más reciente al más antiguo.
 - Publicado en GitHub Pages: https://grupo-kiss.github.io/cargo/
 
 ## Hecho en esta revisión
 
-- Se sumaron 100 puzzles nuevos. Cada mínimo se midió antes de publicarlo.
-- Los 200 niveles quedaron reordenados por dificultad creciente.
-- Los relojes de los niveles con tiempo alcanzan para el recorrido mínimo.
-- Si un nivel ya estaba completado, el siguiente queda desbloqueado al cargar el juego.
+- El juego usa cajas que solo se mueven en una dirección, hielo, cintas y puertas de un sentido.
+- Se sumaron 50 niveles nuevos. Cada mínimo se midió con el motor actual antes de publicarlo.
+- La pantalla prioriza el teléfono: tablero adaptable, botones grandes y leyenda de los objetos nuevos.
+- El sonido se puede silenciar y esa elección queda guardada.
+- README, este plan y el changelog describen la versión actual.
 
 ## Próximos pasos posibles
 
-1. Sumar cajas que solo se mueven en una dirección y otros objetos de dificultad.
-2. Seguir midiendo el mínimo de cualquier puzzle nuevo antes de publicarlo.
+1. Seguir midiendo el mínimo de cualquier puzzle nuevo antes de publicarlo.
+2. Sumar niveles nuevos en los grupos de mecánicas especiales.
